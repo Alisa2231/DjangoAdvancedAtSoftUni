@@ -1,11 +1,12 @@
 from rest_framework import status
 from rest_framework.decorators import api_view
-from rest_framework.generics import ListCreateAPIView, RetrieveUpdateDestroyAPIView
+from rest_framework.generics import ListCreateAPIView, RetrieveUpdateDestroyAPIView, ListAPIView
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from garage_api.models import Manufacturer, Car
-from garage_api.serializers import ManufacturerSerializer, CarSerializer
+from garage_api.models import Manufacturer, Car, Part
+from garage_api.serializers import ManufacturerSerializer, CarSerializer, PartSerializer, \
+    ManufacturerWithCarsSerializer, ManufacturerWithPartsSerializer
 
 
 class CarsListApiView(APIView):
@@ -82,8 +83,14 @@ def manufacturer_details_view(request, pk):
         manufacturer.delete()
         return Response(status=status.HTTP_204_NO_CONTENT)
 
+class ManufacturerListCreateApiView(ListCreateAPIView):
+    queryset = Manufacturer.objects.all()
+    serializer_class = ManufacturerWithPartsSerializer
+
 class PartsListCreateAPIView(ListCreateAPIView):
-    ...
+    queryset = Part.objects.all()
+    serializer_class = PartSerializer
 
 class PartRetrieveUpdateDestroyAPIView(RetrieveUpdateDestroyAPIView):
-    ...
+    queryset = Part.objects.all()
+    serializer_class = PartSerializer

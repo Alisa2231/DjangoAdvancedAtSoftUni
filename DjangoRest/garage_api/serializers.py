@@ -25,7 +25,7 @@ class ManufacturerWithCarsSerializer(serializers.ModelSerializer):
         fields = '__all__'
 
 class ManufacturerWithPartsSerializer(serializers.ModelSerializer):
-    parts = PartSerializer(many=True, read_only=True)
+    parts = PartSerializer(many=True)
     class Meta:
         model = Manufacturer
         fields = '__all__'
