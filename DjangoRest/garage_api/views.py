@@ -1,5 +1,6 @@
 from rest_framework import status
 from rest_framework.decorators import api_view
+from rest_framework.generics import ListCreateAPIView, RetrieveUpdateDestroyAPIView
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -80,3 +81,9 @@ def manufacturer_details_view(request, pk):
     if request.method == 'DELETE':
         manufacturer.delete()
         return Response(status=status.HTTP_204_NO_CONTENT)
+
+class PartsListCreateAPIView(ListCreateAPIView):
+    ...
+
+class PartRetrieveUpdateDestroyAPIView(RetrieveUpdateDestroyAPIView):
+    ...
